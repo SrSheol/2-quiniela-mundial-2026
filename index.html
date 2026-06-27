@@ -1074,13 +1074,13 @@
   }
 
   /* ══ 4. FIREBASE PERSISTENCIA ══ */
-  async function cargarDatosAdmin() {
+  async function guardarDatosAdmin(data) {
     try {
-      const doc = await db.collection('quiniela').doc('config').get();
-      return doc.exists ? doc.data() : null;
+      await db.collection('quiniela').doc('config_jornada2').set(data); 
+      toast('✅ Cambios guardados (visibles para todos)');
     } catch(e) {
-      console.log('Sin Firebase, usando defaults');
-      return null;
+      console.error(e);
+      toast('❌ Error al guardar en la nube');
     }
   }
 
